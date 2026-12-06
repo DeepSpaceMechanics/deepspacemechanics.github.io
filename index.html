@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Space Mechanics — STFC Tools &amp; Plain-English Guides</title>
+  <title>Deep Space Mechanics — STFC Tools, 1★–7★ Ship Atlas &amp; Plain-English Guides</title>
   <style>
     :root {
       --bg-main: #0B0F17;
@@ -34,7 +34,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
     }
 
@@ -43,7 +43,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 32px 28px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .eyebrow {
@@ -64,8 +64,8 @@
 
     .lead {
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      max-width: 720px;
+      font-size: 1.04rem;
+      max-width: 740px;
       margin-bottom: 20px;
     }
 
@@ -128,9 +128,9 @@
 
     .tools-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .tool-card {
@@ -150,11 +150,22 @@
       transform: translateY(-2px);
     }
 
+    .tool-card.featured {
+      grid-column: 1 / -1;
+      border-color: rgba(86, 180, 211, 0.55);
+      background: linear-gradient(135deg, #131A26 0%, #162234 100%);
+    }
+
+    .tool-card.featured:hover {
+      border-color: var(--accent-cyan);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
@@ -196,6 +207,12 @@
       margin-bottom: 18px;
     }
 
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .tool-cta {
       display: inline-block;
       text-align: center;
@@ -213,6 +230,60 @@
     .tool-cta:hover {
       background: rgba(86, 180, 211, 0.24);
       border-color: var(--accent-cyan);
+    }
+
+    .companion-banner {
+      background: rgba(229, 169, 82, 0.08);
+      border: 1px solid rgba(229, 169, 82, 0.4);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .companion-copy {
+      max-width: 660px;
+    }
+
+    .companion-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      margin-bottom: 4px;
+    }
+
+    .companion-copy h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .companion-copy p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .kofi-cta {
+      display: inline-block;
+      background: rgba(229, 169, 82, 0.18);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .kofi-cta:hover {
+      background: rgba(229, 169, 82, 0.28);
     }
 
     .info-card {
@@ -265,7 +336,7 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -276,7 +347,7 @@
       font-size: 0.8rem;
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 480px) {
       .tools-grid {
         grid-template-columns: 1fr;
       }
@@ -295,24 +366,43 @@
       <div class="eyebrow">Star Trek Fleet Command Hub</div>
       <h1>Deep Space Mechanics</h1>
       <p class="lead">
-        Calm, ad-free interactive calculators and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
+        Calm, ad-free interactive calculators, a 1&#9733;&ndash;7&#9733; Web Ship Atlas, and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
       </p>
       <div class="hero-links">
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">1&#9733;&ndash;7&#9733; Ship Atlas</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">AT &amp; Rally Optimizer</a>
-        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener">Weekly Cheat Sheets &amp; Ko-fi</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">$5 Fleet Companion Pack</a>
         <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube Channel</a>
       </div>
     </header>
 
     <div class="section-header">
       <h2>Interactive STFC Tools</h2>
-      <span class="section-meta">4 Tools Live &bull; 100% Free &amp; Mobile-Ready</span>
+      <span class="section-meta">5 Tools Live &bull; 100% Free &amp; Mobile-Ready</span>
     </div>
 
     <section class="tools-grid">
+      <!-- TOOL 5 (FEATURED NEW FLAGSHIP) -->
+      <article class="tool-card featured">
+        <div>
+          <div class="card-top">
+            <span class="status-live">New &bull; Live</span>
+            <span class="ops-tag">All Ops &bull; 1&#9733;&ndash;7&#9733; Fleet Atlas</span>
+          </div>
+          <h3>STFC 1&#9733;&ndash;7&#9733; Web Ship Atlas</h3>
+          <p>
+            Filter Star Trek Fleet Command vessels by Star Rating (1&#9733;&ndash;7&#9733;), Ship Class (Survey, Explorer, Battleship, Interceptor), Faction, and Ops readiness. Inspect origins, bridge &amp; lower-deck crews, interactive tier warp sliders, refits, refinery protocols, scrapping ROI, and 3-ship side-by-side comparisons.
+          </p>
+        </div>
+        <div class="cta-row">
+          <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Launch Ship Atlas &#8594;</a>
+          <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">Offline $5 G4&ndash;G7 Companion Pack</a>
+        </div>
+      </article>
+
       <!-- TOOL 1 -->
       <article class="tool-card">
         <div>
@@ -374,12 +464,23 @@
       </article>
     </section>
 
+    <section class="companion-banner">
+      <div class="companion-copy">
+        <div class="companion-eyebrow">One-Time Download &bull; Support Free STFC Tools</div>
+        <h2>G4&ndash;G7 Master Fleet &amp; Scrapping Companion Pack ($5.00)</h2>
+        <p>
+          Every web tool on Deep Space Mechanics stays 100% free forever. Want offline Excel/Google Sheets upgrade &amp; scrapping ROI planners plus printable dark-mode PDF ship reference cards? Pick up the lifetime Companion Pack in the Ko-fi Shop.
+        </p>
+      </div>
+      <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">View in Ko-fi Shop &#8594;</a>
+    </section>
+
     <section class="info-card">
       <h2>Why Deep Space Mechanics?</h2>
       <ul class="info-list">
         <li><strong>Plain-English Briefings:</strong> Weekly patch notes and event rules translated into clear, actionable 3-step checklists on Ko-fi and YouTube.</li>
         <li><strong>Sensory-Friendly Design:</strong> Dark-mode, low-glare layouts with zero pop-ups, zero ads, and no account sign-ups required.</li>
-        <li><strong>Community Funded:</strong> Core calculators stay free for all alliances, supported directly by tips and Engineering Corps members on Ko-fi.</li>
+        <li><strong>Community Funded:</strong> Core calculators and the 1&#9733;&ndash;7&#9733; Ship Atlas stay free for all alliances, supported directly by tips, Shop downloads, and Engineering Corps members on Ko-fi.</li>
       </ul>
     </section>
 
@@ -387,6 +488,7 @@
       <div class="footer-links">
         <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener">Ko-fi Hub &amp; Support</a>
         <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Ship Atlas</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
