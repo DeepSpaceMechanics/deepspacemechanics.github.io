@@ -430,6 +430,18 @@
     </footer>
   </div>
 
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="ko-fi.com/deepspacemechanics"]');
+      if (link && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: 'outbound-kofi' + (link.href.indexOf('/shop') !== -1 ? '-shop' : '-tip'),
+          title: 'Ko-fi Click: ' + (link.textContent || '').trim(),
+          event: true
+        });
+      }
+    });
+  </script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
