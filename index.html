@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Space Mechanics — STFC Tools, 1★–7★ Ship Atlas &amp; Plain-English Guides</title>
+  <title>Deep Space Mechanics — STFC Tools, 110-Ship Atlas &amp; Plain-English Guides</title>
   <style>
     :root {
       --bg-main: #0B0F17;
@@ -19,11 +19,7 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-main);
@@ -33,10 +29,7 @@
       padding: 24px 16px 52px;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
+    .container { max-width: 980px; margin: 0 auto; }
 
     header {
       background: var(--bg-card);
@@ -55,12 +48,7 @@
       margin-bottom: 8px;
     }
 
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      line-height: 1.2;
-    }
+    h1 { font-size: 2rem; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
 
     .lead {
       color: var(--text-secondary);
@@ -69,11 +57,7 @@
       margin-bottom: 20px;
     }
 
-    .hero-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .pill-link {
       display: inline-flex;
@@ -115,16 +99,8 @@
       margin-bottom: 16px;
     }
 
-    h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .section-meta {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
+    h2 { font-size: 1.35rem; font-weight: 700; color: var(--text-primary); }
+    .section-meta { font-size: 0.88rem; color: var(--text-secondary); }
 
     .tools-grid {
       display: grid;
@@ -156,9 +132,7 @@
       background: linear-gradient(135deg, #131A26 0%, #162234 100%);
     }
 
-    .tool-card.featured:hover {
-      border-color: var(--accent-cyan);
-    }
+    .tool-card.featured:hover { border-color: var(--accent-cyan); }
 
     .card-top {
       display: flex;
@@ -194,24 +168,10 @@
       border-radius: 999px;
     }
 
-    .tool-card h3 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
+    .tool-card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+    .tool-card p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 18px; }
 
-    .tool-card p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-    }
-
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .tool-cta {
       display: inline-block;
@@ -245,9 +205,7 @@
       gap: 16px;
     }
 
-    .companion-copy {
-      max-width: 660px;
-    }
+    .companion-copy { max-width: 660px; }
 
     .companion-eyebrow {
       font-size: 0.78rem;
@@ -258,15 +216,8 @@
       margin-bottom: 4px;
     }
 
-    .companion-copy h2 {
-      font-size: 1.2rem;
-      margin-bottom: 6px;
-    }
-
-    .companion-copy p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-    }
+    .companion-copy h2 { font-size: 1.2rem; margin-bottom: 6px; }
+    .companion-copy p { color: var(--text-secondary); font-size: 0.94rem; }
 
     .kofi-cta {
       display: inline-block;
@@ -282,9 +233,7 @@
       transition: background 0.2s ease;
     }
 
-    .kofi-cta:hover {
-      background: rgba(229, 169, 82, 0.28);
-    }
+    .kofi-cta:hover { background: rgba(229, 169, 82, 0.28); }
 
     .info-card {
       background: var(--bg-card);
@@ -294,16 +243,9 @@
       margin-bottom: 28px;
     }
 
-    .info-card h2 {
-      margin-bottom: 12px;
-    }
+    .info-card h2 { margin-bottom: 12px; }
 
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
     .info-list li {
       color: var(--text-secondary);
@@ -320,9 +262,7 @@
       left: 0;
     }
 
-    .info-list strong {
-      color: var(--text-primary);
-    }
+    .info-list strong { color: var(--text-primary); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -340,23 +280,12 @@
       margin-bottom: 16px;
     }
 
-    .disclaimer {
-      max-width: 780px;
-      margin: 0 auto;
-      line-height: 1.5;
-      font-size: 0.8rem;
-    }
+    .disclaimer { max-width: 780px; margin: 0 auto; line-height: 1.5; font-size: 0.8rem; }
 
     @media (max-width: 480px) {
-      .tools-grid {
-        grid-template-columns: 1fr;
-      }
-      header {
-        padding: 24px 18px;
-      }
-      h1 {
-        font-size: 1.65rem;
-      }
+      .tools-grid { grid-template-columns: 1fr; }
+      header { padding: 24px 18px; }
+      h1 { font-size: 1.65rem; }
     }
   </style>
 </head>
@@ -366,16 +295,16 @@
       <div class="eyebrow">Star Trek Fleet Command Hub</div>
       <h1>Deep Space Mechanics</h1>
       <p class="lead">
-        Calm, ad-free interactive calculators, a 1&#9733;&ndash;7&#9733; Web Ship Atlas, and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
+        Calm, ad-free interactive calculators, a 110-ship 1&#9733;&ndash;7&#9733; Web Ship Atlas, and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
       </p>
       <div class="hero-links">
-        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">1&#9733;&ndash;7&#9733; Ship Atlas</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">110-Ship Atlas (1&#9733;&ndash;7&#9733;)</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">AT &amp; Rally Optimizer</a>
-        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">$5 Fleet Companion Pack</a>
-        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube Channel</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 Companion Pack (v2.0)</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
       </div>
     </header>
 
@@ -385,21 +314,21 @@
     </div>
 
     <section class="tools-grid">
-      <!-- TOOL 5 (FEATURED NEW FLAGSHIP) -->
+      <!-- TOOL 5 (FEATURED FLAGSHIP) -->
       <article class="tool-card featured">
         <div>
           <div class="card-top">
-            <span class="status-live">New &bull; Live</span>
+            <span class="status-live">Updated v2.0 &bull; Live</span>
             <span class="ops-tag">All Ops &bull; 110 Ships &bull; 16 Tactical Blueprints</span>
           </div>
           <h3>STFC 1&#9733;&ndash;7&#9733; Web Ship Atlas</h3>
           <p>
-            Filter Star Trek Fleet Command vessels by Star Rating (1&#9733;&ndash;7&#9733;), Ship Class (Survey, Explorer, Battleship, Interceptor), Faction, and Ops readiness. Inspect origins, bridge &amp; lower-deck crews, interactive tier warp sliders, refits, refinery protocols, scrapping ROI, and 3-ship side-by-side comparisons.
+            Explore <strong>110 profiled vessels</strong> (including all 10 official Grade 7 <em>The Margins</em> ships, G3&ndash;G6 faction miners, and 2024&ndash;2026 specialty powerhouses) with <strong>16 custom tactical blueprints</strong>. Filter by Star Rating, Class, Faction, Ops readiness, and Polaron eligibility—plus interactive tier warp sliders, refit previews, and 3-ship comparisons.
           </p>
         </div>
         <div class="cta-row">
-          <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Launch Ship Atlas &#8594;</a>
-          <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">Offline $5 G4&ndash;G7 Companion Pack</a>
+          <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Launch 110-Ship Atlas &#8594;</a>
+          <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">Offline $5 G4&ndash;G7 Companion Pack (v2.0)</a>
         </div>
       </article>
 
@@ -466,13 +395,13 @@
 
     <section class="companion-banner">
       <div class="companion-copy">
-        <div class="companion-eyebrow">One-Time Download &bull; Support Free STFC Tools</div>
+        <div class="companion-eyebrow">One-Time Download &bull; Lifetime v2.0 Edition</div>
         <h2>G4&ndash;G7 Master Fleet &amp; Scrapping Companion Pack ($5.00)</h2>
         <p>
-          Every web tool on Deep Space Mechanics stays 100% free forever. Want offline Excel/Google Sheets upgrade &amp; scrapping ROI planners plus printable dark-mode PDF ship reference cards? Pick up the lifetime Companion Pack in the Ko-fi Shop.
+          Every web tool on Deep Space Mechanics stays 100% free forever. Want offline fleet tracking for all <strong>71 Grade 4&ndash;7 ships</strong> (including all 10 official Grade 7 <em>The Margins</em> vessels), a 3&#9733;&rarr;4&#9733; Prime scrapping ROI calculator, and 30-page dark-mode mobile PDF ship cards? Pick up the lifetime pack in the Ko-fi Shop.
         </p>
       </div>
-      <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener">View in Ko-fi Shop &#8594;</a>
+      <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">View in Ko-fi Shop &#8594;</a>
     </section>
 
     <section class="info-card">
@@ -480,14 +409,15 @@
       <ul class="info-list">
         <li><strong>Plain-English Briefings:</strong> Weekly patch notes and event rules translated into clear, actionable 3-step checklists on Ko-fi and YouTube.</li>
         <li><strong>Sensory-Friendly Design:</strong> Dark-mode, low-glare layouts with zero pop-ups, zero ads, and no account sign-ups required.</li>
-        <li><strong>Community Funded:</strong> Core calculators and the 1&#9733;&ndash;7&#9733; Ship Atlas stay free for all alliances, supported directly by tips, Shop downloads, and Engineering Corps members on Ko-fi.</li>
+        <li><strong>Community Funded:</strong> Core calculators and the 110-ship Atlas stay free for all alliances, supported directly by tips, Shop downloads, and Engineering Corps members on Ko-fi.</li>
       </ul>
     </section>
 
     <footer>
       <div class="footer-links">
-        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener">Ko-fi Hub &amp; Support</a>
-        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Ko-fi Hub &amp; Support</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 Companion Pack</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Ship Atlas</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
         <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
@@ -500,6 +430,18 @@
     </footer>
   </div>
 
+  <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href*="ko-fi.com/deepspacemechanics"]');
+      if (link && window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({
+          path: 'outbound-kofi' + (link.href.indexOf('/shop') !== -1 ? '-shop' : '-tip'),
+          title: 'Ko-fi Click: ' + (link.textContent || '').trim(),
+          event: true
+        });
+      }
+    });
+  </script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
