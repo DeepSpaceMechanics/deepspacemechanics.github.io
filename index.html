@@ -26,325 +26,357 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       line-height: 1.6;
-      padding: 32px 16px 56px;
+      padding: 24px 16px 52px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* Header / Hero */
     header {
-      text-align: center;
-      padding: 28px 20px 32px;
-      background-color: var(--bg-card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      padding: 32px 28px;
       margin-bottom: 28px;
     }
 
-    .brand-pill {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+    .eyebrow {
       color: var(--accent-cyan);
-      background-color: rgba(86, 180, 211, 0.1);
-      border: 1px solid rgba(86, 180, 211, 0.3);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-size: 2rem;
       font-weight: 700;
       margin-bottom: 10px;
-      color: var(--text-primary);
+      line-height: 1.2;
     }
 
-    .hero-sub {
-      max-width: 640px;
-      margin: 0 auto 22px;
-      font-size: 1rem;
+    .lead {
       color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin-bottom: 20px;
     }
 
-    .hero-actions {
+    .hero-links {
       display: flex;
-      justify-content: center;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
       border-radius: 8px;
       text-decoration: none;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
-    .btn-primary {
-      background-color: #182436;
+    .pill-link:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
       color: var(--accent-cyan);
-      border: 1px solid var(--accent-cyan);
     }
 
-    .btn-primary:hover {
-      background-color: rgba(86, 180, 211, 0.16);
-    }
-
-    .btn-amber {
-      background-color: #182436;
+    .pill-link.kofi {
       color: var(--accent-amber);
-      border: 1px solid var(--accent-amber);
+      border-color: rgba(229, 169, 82, 0.45);
+      background: rgba(229, 169, 82, 0.1);
     }
 
-    .btn-amber:hover {
-      background-color: rgba(229, 169, 82, 0.16);
+    .pill-link.kofi:hover {
+      background: rgba(229, 169, 82, 0.2);
+      border-color: var(--accent-amber);
     }
 
-    .btn-ghost {
-      background-color: var(--bg-input);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--accent-cyan);
-    }
-
-    /* Section Headings */
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      margin: 28px 0 14px;
+    .section-header {
       display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Tool Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .card.live:hover {
-      border-color: var(--accent-cyan);
-      background-color: var(--bg-card-hover);
-    }
-
-    .card-top {
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 16px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .tool-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .tool-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-
-    .badge-live {
-      background-color: rgba(92, 184, 138, 0.15);
+      letter-spacing: 0.05em;
       color: var(--accent-green);
-      border: 1px solid rgba(92, 184, 138, 0.4);
+      background: rgba(92, 184, 138, 0.12);
+      border: 1px solid rgba(92, 184, 138, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .card h3 {
-      font-size: 1.12rem;
+    .ops-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tool-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
       margin-bottom: 8px;
       color: var(--text-primary);
     }
 
-    .card p {
-      font-size: 0.92rem;
+    .tool-card p {
       color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
     }
 
-    .card-link {
+    .tool-cta {
       display: inline-block;
       text-align: center;
-      width: 100%;
-      padding: 10px 14px;
+      background: rgba(86, 180, 211, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.45);
+      padding: 10px 16px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .card-link.active {
-      background-color: rgba(86, 180, 211, 0.14);
-      color: var(--accent-cyan);
-      border: 1px solid var(--accent-cyan);
+    .tool-cta:hover {
+      background: rgba(86, 180, 211, 0.24);
+      border-color: var(--accent-cyan);
     }
 
-    .card-link.active:hover {
-      background-color: rgba(86, 180, 211, 0.24);
-    }
-
-    /* Info Strip */
-    .info-box {
-      background-color: var(--bg-card);
+    .info-card {
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-top: 24px;
+      padding: 24px;
+      margin-bottom: 28px;
     }
 
-    .info-box h3 {
-      font-size: 1.05rem;
-      color: var(--accent-amber);
-      margin-bottom: 8px;
+    .info-card h2 {
+      margin-bottom: 12px;
     }
 
-    .info-box ul {
-      padding-left: 20px;
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list li {
       color: var(--text-secondary);
-      font-size: 0.93rem;
+      font-size: 0.95rem;
+      padding-left: 16px;
+      position: relative;
     }
 
-    .info-box li {
-      margin-bottom: 6px;
+    .info-list li::before {
+      content: "•";
+      color: var(--accent-cyan);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
     }
 
-    /* Footer */
+    .info-list strong {
+      color: var(--text-primary);
+    }
+
     footer {
-      margin-top: 36px;
-      padding-top: 22px;
       border-top: 1px solid var(--border);
+      padding-top: 22px;
       text-align: center;
-      font-size: 0.84rem;
       color: var(--text-secondary);
+      font-size: 0.84rem;
     }
 
     .footer-links {
       display: flex;
       justify-content: center;
-      gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .footer-links a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-links a:hover {
-      text-decoration: underline;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .disclaimer {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       line-height: 1.5;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 420px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand-pill">Star Trek Fleet Command Hub</div>
+      <div class="eyebrow">Star Trek Fleet Command Hub</div>
       <h1>Deep Space Mechanics</h1>
-      <p class="hero-sub">
-        Calm, ad-free interactive calculators and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop.
+      <p class="lead">
+        Calm, ad-free interactive calculators and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">
-          Polaron Calculator
-        </a>
-        <a class="btn btn-primary" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">
-          Aggregation Planner
-        </a>
-        <a class="btn btn-primary" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">
-          Latinum Planner
-        </a>
-        <a class="btn btn-amber" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">
-          Weekly Cheat Sheets &amp; Ko-fi
-        </a>
-        <a class="btn btn-ghost" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">
-          YouTube Channel
-        </a>
+      <div class="hero-links">
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">AT &amp; Rally Optimizer</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener">Weekly Cheat Sheets &amp; Ko-fi</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube Channel</a>
       </div>
     </header>
 
-    <h2 class="section-title">Interactive STFC Tools</h2>
-    <div class="grid">
-      <!-- Tool 1: Live -->
-      <article class="card live">
-        <div class="card-top">
-          <span class="badge badge-live">Live</span>
-          <h3>Polaron &amp; Infusion Calculator</h3>
-          <p>
-            Check ship eligibility, calculate Infusion Damage conversion and Polaron Mitigation %, and plan Round-1 Hyperthermic Decay stacks for Polaron War Strongholds (Ops 50+).
-          </p>
-        </div>
-        <a class="card-link active" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">
-          Open Calculator &rarr;
-        </a>
-      </article>
-
-      <!-- Tool 2: Live -->
-      <article class="card live">
-        <div class="card-top">
-          <span class="badge badge-live">Live</span>
-          <h3>Aggregation &amp; Dauntless Planner</h3>
-          <p>
-            Filter Aggregation systems by warp range and Reclaimed Loot grade, calculate Hyperthermic Decay vs. Stabilizer, and plan U.S.S. Dauntless Seek &amp; Destroy runs (Ops 45+).
-          </p>
-        </div>
-        <a class="card-link active" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">
-          Open Planner &rarr;
-        </a>
-      </article>
-
-      <!-- Tool 3: Live -->
-      <article class="card live">
-        <div class="card-top">
-          <span class="badge badge-live">Live</span>
-          <h3>Concentrated Latinum Mining Planner</h3>
-          <p>
-            Calculate D'Vor Feesha OPC reset timers, estimate hourly mining rates, and filter all 25 Concentrated Latinum systems by warp range and faction (Ops 35+).
-          </p>
-        </div>
-        <a class="card-link active" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">
-          Open Planner &rarr;
-        </a>
-      </article>
+    <div class="section-header">
+      <h2>Interactive STFC Tools</h2>
+      <span class="section-meta">4 Tools Live &bull; 100% Free &amp; Mobile-Ready</span>
     </div>
 
-    <section class="info-box">
-      <h3>Why Deep Space Mechanics?</h3>
-      <ul>
+    <section class="tools-grid">
+      <!-- TOOL 1 -->
+      <article class="tool-card">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">Ops 50+</span>
+          </div>
+          <h3>Polaron &amp; Infusion Calculator</h3>
+          <p>
+            Check ship eligibility, calculate Infusion Damage conversion and Polaron Mitigation %, and plan Round-1 Hyperthermic Decay stacks for Polaron War Strongholds.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Open Calculator &#8594;</a>
+      </article>
+
+      <!-- TOOL 2 -->
+      <article class="tool-card">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">Ops 45+</span>
+          </div>
+          <h3>Aggregation &amp; Dauntless Planner</h3>
+          <p>
+            Filter Aggregation systems by warp range and Reclaimed Loot grade, calculate Hyperthermic Decay vs. Stabilizer, and plan U.S.S. Dauntless Seek &amp; Destroy runs.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Open Planner &#8594;</a>
+      </article>
+
+      <!-- TOOL 3 -->
+      <article class="tool-card">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">Ops 35+</span>
+          </div>
+          <h3>Concentrated Latinum Mining Planner</h3>
+          <p>
+            Calculate D&rsquo;Vor Feesha OPC reset timers, estimate hourly mining rates, and filter all 25 Concentrated Latinum systems by warp range and faction.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Open Planner &#8594;</a>
+      </article>
+
+      <!-- TOOL 4 -->
+      <article class="tool-card">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">All Ops &bull; Dec 18 Overhaul</span>
+          </div>
+          <h3>Alliance Tournament &amp; Rally Optimizer</h3>
+          <p>
+            Project alliance scores, AT &amp; Legendary Credits, and bonus board rerolls across task mixes, plus calculate exact hostile kills by Ops level delta.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">Open Optimizer &#8594;</a>
+      </article>
+    </section>
+
+    <section class="info-card">
+      <h2>Why Deep Space Mechanics?</h2>
+      <ul class="info-list">
         <li><strong>Plain-English Briefings:</strong> Weekly patch notes and event rules translated into clear, actionable 3-step checklists on Ko-fi and YouTube.</li>
         <li><strong>Sensory-Friendly Design:</strong> Dark-mode, low-glare layouts with zero pop-ups, zero ads, and no account sign-ups required.</li>
         <li><strong>Community Funded:</strong> Core calculators stay free for all alliances, supported directly by tips and Engineering Corps members on Ko-fi.</li>
@@ -353,17 +385,19 @@
 
     <footer>
       <div class="footer-links">
-        <a href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Ko-fi Hub &amp; Support</a>
-        <a href="https://www.youtube.com/channel/UCbZjviZR2CqplkgOsBAN5VA" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
-        <a href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
-        <a href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener">Ko-fi Hub &amp; Support</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener">YouTube</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calculator</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation Planner</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum Planner</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">AT &amp; Rally Optimizer</a>
       </div>
       <p class="disclaimer">
-        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek™ Fleet Command is © 2026 Scopely. TM &amp; © CBS Studios Inc. © 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
+        Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
       </p>
     </footer>
   </div>
+
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
