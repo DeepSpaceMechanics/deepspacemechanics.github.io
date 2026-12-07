@@ -1,0 +1,163 @@
+/* Deep Space Mechanics — Shared Hub UI (v2.1) */
+.dsm-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  background: #131A26;
+  border: 1px solid #243044;
+  border-radius: 10px;
+}
+
+.dsm-topbar-left,
+.dsm-topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dsm-brand-link {
+  color: #E6EDF3;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dsm-brand-link span {
+  color: #56B4D3;
+}
+
+.dsm-dropdown {
+  position: relative;
+}
+
+.dsm-drop-btn {
+  background: #0E1420;
+  color: #E6EDF3;
+  border: 1px solid #243044;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dsm-drop-btn:hover {
+  border-color: #56B4D3;
+  color: #56B4D3;
+}
+
+.dsm-drop-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 245px;
+  background: #131A26;
+  border: 1px solid #56B4D3;
+  border-radius: 10px;
+  padding: 6px;
+  z-index: 200;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+.dsm-dropdown.open .dsm-drop-menu {
+  display: block;
+}
+
+.dsm-drop-menu a {
+  display: block;
+  padding: 8px 10px;
+  color: #E6EDF3;
+  text-decoration: none;
+  font-size: 0.86rem;
+  border-radius: 6px;
+}
+
+.dsm-drop-menu a:hover,
+.dsm-drop-menu a.active {
+  background: rgba(86, 180, 211, 0.16);
+  color: #56B4D3;
+}
+
+.dsm-ops-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0E1420;
+  border: 1px solid #243044;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  color: #94A3B8;
+}
+
+.dsm-ops-chip input {
+  width: 48px;
+  background: #131A26;
+  color: #56B4D3;
+  border: 1px solid #243044;
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dsm-pack-pill {
+  display: inline-block;
+  background: rgba(229, 169, 82, 0.16);
+  color: #E5A952;
+  border: 1px solid #E5A952;
+  border-radius: 8px;
+  padding: 6px 12px;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.dsm-pack-pill:hover {
+  background: rgba(229, 169, 82, 0.28);
+}
+
+.dsm-discord-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(86, 180, 211, 0.15);
+  color: #56B4D3;
+  border: 1px solid rgba(86, 180, 211, 0.5);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dsm-discord-btn:hover {
+  background: rgba(86, 180, 211, 0.26);
+}
+
+.dsm-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #162234;
+  color: #5CB88A;
+  border: 1px solid #5CB88A;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 300;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
