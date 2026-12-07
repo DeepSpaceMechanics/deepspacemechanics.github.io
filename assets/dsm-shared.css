@@ -161,3 +161,27 @@
   z-index: 300;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
+.dsm-discord-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.dsm-discord-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(86, 180, 211, 0.15);
+  color: #56B4D3;
+  border: 1px solid rgba(86, 180, 211, 0.5);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.dsm-discord-btn:hover {
+  background: rgba(86, 180, 211, 0.26);
+}
