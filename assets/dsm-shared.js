@@ -2,12 +2,14 @@
 (function () {
   var HUB = "https://deepspacemechanics.github.io/";
   var TOOLS = [
-    { key: "hub", name: "Hub Home (All 5 Tools)", url: HUB },
+    { key: "hub", name: "Hub Home (All 6 Tools)", url: HUB },
     { key: "atlas", name: "1★–7★ Web Ship Atlas (110 Ships)", url: HUB + "stfc-ship-atlas/" },
     { key: "polaron", name: "Polaron & Infusion Calculator", url: HUB + "stfc-polaron-calculator/" },
     { key: "aggregation", name: "Aggregation & Dauntless Planner", url: HUB + "stfc-aggregation-planner/" },
     { key: "latinum", name: "Concentrated Latinum Planner", url: HUB + "stfc-latinum-planner/" },
-    { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" }
+    { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" },
+    { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" },
+    { key: "daily", name: "Daily Loop Triage (20-Min Routine)", url: HUB + "stfc-daily-triage/" }
   ];
 
   function getOps() {
