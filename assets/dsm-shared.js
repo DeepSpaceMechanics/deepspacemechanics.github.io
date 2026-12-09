@@ -8,7 +8,8 @@
     { key: "aggregation", name: "Aggregation & Dauntless Planner", url: HUB + "stfc-aggregation-planner/" },
     { key: "latinum", name: "Concentrated Latinum Planner", url: HUB + "stfc-latinum-planner/" },
     { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" },
-    { key: "daily", name: "Daily Loop Triage (20-Min Routine)", url: HUB + "stfc-daily-triage/" }
+    { key: "daily", name: "Daily Loop Triage (20-Min Routine)", url: HUB + "stfc-daily-triage/" },
+    { key: "speedrun", name: "Solo Armada & Daily Speedrun", url: HUB + "stfc-speedrun-planner/" }
   ];
 
   function getOps() {
