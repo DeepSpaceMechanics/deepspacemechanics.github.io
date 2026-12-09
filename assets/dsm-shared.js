@@ -127,3 +127,151 @@
     renderNav: renderNav
   };
 })();
+
+/* === DSM Subtle Post-Result Ko-fi Prompt (All 7 Tools) === */
+(function () {
+  var KOFI_URL = "https://ko-fi.com/deepspacemechanics?ref=post-result";
+  var SHOP_URL = "https://ko-fi.com/deepspacemechanics/shop?ref=post-result";
+
+  function injectPromptStyles() {
+    if (document.getElementById("dsm-kofi-prompt-css")) return;
+    var style = document.createElement("style");
+    style.id = "dsm-kofi-prompt-css";
+    style.textContent =
+      ".dsm-post-kofi{" +
+        "margin-top:10px;padding:9px 12px;border-radius:8px;" +
+        "background:rgba(229,169,82,0.07);border:1px solid rgba(229,169,82,0.24);" +
+        "color:#94A3B8;font-size:0.84rem;line-height:1.45;" +
+        "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;" +
+      "}" +
+      ".dsm-post-kofi a{" +
+        "color:#E5A952;font-weight:600;text-decoration:none;white-space:nowrap;" +
+      "}" +
+      ".dsm-post-kofi a:hover{text-decoration:underline;}" +
+      ".dsm-kofi-toast{" +
+        "position:fixed;bottom:20px;left:50%;transform:translateX(-50%);" +
+        "background:#131A26;color:#E6EDF3;border:1px solid #56B4D3;" +
+        "border-radius:10px;padding:11px 16px;font-size:0.88rem;" +
+        "box-shadow:0 8px 24px rgba(0,0,0,0.45);z-index:9999;" +
+        "display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:92vw;" +
+        "opacity:0;transition:opacity 0.2s ease;" +
+      "}" +
+      ".dsm-kofi-toast.show{opacity:1;}" +
+      ".dsm-kofi-toast a{color:#E5A952;font-weight:700;text-decoration:none;white-space:nowrap;}" +
+      ".dsm-kofi-toast a:hover{text-decoration:underline;}" +
+      ".dsm-kofi-toast-close{" +
+        "background:transparent;border:none;color:#94A3B8;font-size:1rem;cursor:pointer;padding:0 2px;line-height:1;" +
+      "}";
+    document.head.appendChild(style);
+  }
+
+  function trackPromptClick(e, sourceTag) {
+    e.stopPropagation();
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: "outbound-kofi-post-result",
+        title: "Ko-fi Post-Result Prompt (" + sourceTag + ")",
+        event: true
+      });
+    }
+  }
+
+  function buildSupportStrip() {
+    var box = document.createElement("div");
+    box.className = "dsm-post-kofi";
+    box.innerHTML =
+      '<span>Saved you time today? Keep Deep Space Mechanics 100% free &amp; ad-free.</span>' +
+      '<span>' +
+        '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer" data-dsm-src="inline-tip">Fuel the Warp Core on Ko-fi &#8594;</a>' +
+        ' &nbsp;&middot;&nbsp; ' +
+        '<a href="' + SHOP_URL + '" target="_blank" rel="noopener noreferrer" data-dsm-src="inline-pack">$5 Companion Pack</a>' +
+      '</span>';
+    box.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        trackPromptClick(e, a.getAttribute("data-dsm-src"));
+      });
+    });
+    return box;
+  }
+
+  function mountPostResultPrompts() {
+    // Skip the main hub home page so only tool pages get the post-result strip
+    var path = window.location.pathname || "/";
+    if (path === "/" || path === "/index.html") return;
+
+    injectPromptStyles();
+
+    var discordRows = document.querySelectorAll(".dsm-discord-row");
+    if (discordRows.length > 0) {
+      discordRows.forEach(function (row) {
+        if (row.nextElementSibling && row.nextElementSibling.classList.contains("dsm-post-kofi")) return;
+        row.insertAdjacentElement("afterend", buildSupportStrip());
+      });
+      return;
+    }
+
+    // Fallback for tools without an initial .dsm-discord-row (e.g., Ship Atlas grid view)
+    var footer = document.querySelector("footer");
+    if (footer && !document.querySelector(".dsm-post-kofi")) {
+      footer.parentNode.insertBefore(buildSupportStrip(), footer);
+    }
+  }
+
+  var toastTimer = null;
+  function showKofiToast() {
+    injectPromptStyles();
+    var existing = document.getElementById("dsm-kofi-toast");
+    if (existing) existing.remove();
+    if (toastTimer) clearTimeout(toastTimer);
+
+    var toast = document.createElement("div");
+    toast.id = "dsm-kofi-toast";
+    toast.className = "dsm-kofi-toast";
+    toast.setAttribute("role", "status");
+    toast.innerHTML =
+      '<span>&#10003; Copied for Discord!</span>' +
+      '<a href="' + KOFI_URL + '" target="_blank" rel="noopener noreferrer">Keep DSM ad-free on Ko-fi &#8594;</a>' +
+      '<button type="button" class="dsm-kofi-toast-close" aria-label="Dismiss">&times;</button>';
+
+    toast.querySelector("a").addEventListener("click", function (e) {
+      trackPromptClick(e, "discord-toast");
+    });
+    toast.querySelector(".dsm-kofi-toast-close").addEventListener("click", function () {
+      toast.remove();
+    });
+
+    document.body.appendChild(toast);
+    requestAnimationFrame(function () {
+      toast.classList.add("show");
+    });
+
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+      setTimeout(function () {
+        if (toast.parentNode) toast.remove();
+      }, 220);
+    }, 5500);
+  }
+
+  function enhanceCopyForDiscord() {
+    if (!window.DSM || typeof window.DSM.copyForDiscord !== "function" || window.DSM._kofiEnhanced) return;
+    var originalCopy = window.DSM.copyForDiscord;
+    window.DSM.copyForDiscord = function () {
+      var result = originalCopy.apply(this, arguments);
+      showKofiToast();
+      return result;
+    };
+    window.DSM._kofiEnhanced = true;
+  }
+
+  function initPostResultKofi() {
+    mountPostResultPrompts();
+    enhanceCopyForDiscord();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPostResultKofi);
+  } else {
+    initPostResultKofi();
+  }
+})();
