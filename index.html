@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deep Space Mechanics — STFC Tools, 110-Ship Atlas &amp; Plain-English Guides</title>
+  <title>Deep Space Mechanics — STFC Tools, 1★–7★ Ship Atlas &amp; Plain-English Guides</title>
   <link rel="stylesheet" href="https://deepspacemechanics.github.io/assets/dsm-shared.css" />
   <style>
     :root {
@@ -19,73 +19,160 @@
       --accent-green: #5CB88A;
       --radius: 12px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       line-height: 1.6;
-      padding: 20px 16px 52px;
+      padding: 16px 16px 52px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
     header {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 28px 26px;
-      margin-bottom: 20px;
+      padding: 30px 26px;
+      margin-bottom: 24px;
     }
+
     .eyebrow {
       color: var(--accent-cyan);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
-    h1 { font-size: 1.95rem; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
-    .lead { color: var(--text-secondary); font-size: 1rem; max-width: 740px; margin-bottom: 18px; }
-    .ops-bar {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+
+    .ops-filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .ops-pills {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .ops-pill {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ops-pill:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .ops-pill.active {
+      background: rgba(86, 180, 211, 0.18);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    .hero-links {
+      display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .ops-bar-label { font-size: 0.86rem; font-weight: 700; color: var(--accent-cyan); }
-    .ops-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .ops-btn {
-      background: var(--bg-card);
-      color: var(--text-secondary);
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      background: var(--bg-input);
+      color: var(--text-primary);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.84rem;
+      text-decoration: none;
+      font-size: 0.9rem;
       font-weight: 600;
-      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .ops-btn:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
-    .ops-btn.active { background: var(--accent-cyan); color: #0B0F17; border-color: var(--accent-cyan); font-weight: 700; }
+
+    .pill-link:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+      color: var(--accent-cyan);
+    }
+
+    .pill-link.kofi {
+      color: var(--accent-amber);
+      border-color: rgba(229, 169, 82, 0.45);
+      background: rgba(229, 169, 82, 0.1);
+    }
+
+    .pill-link.kofi:hover {
+      background: rgba(229, 169, 82, 0.2);
+      border-color: var(--accent-amber);
+    }
+
     .section-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
-    h2 { font-size: 1.32rem; font-weight: 700; }
-    .section-meta { font-size: 0.86rem; color: var(--text-secondary); }
+
+    h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-meta {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
     .tools-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
       margin-bottom: 24px;
     }
+
     .tool-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -94,58 +181,227 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
     }
-    .tool-card:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); transform: translateY(-2px); }
-    .tool-card.dimmed { opacity: 0.36; }
+
+    .tool-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .tool-card.dimmed {
+      opacity: 0.35;
+    }
+
     .tool-card.featured {
       grid-column: 1 / -1;
       border-color: rgba(86, 180, 211, 0.55);
       background: linear-gradient(135deg, #131A26 0%, #162234 100%);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .tool-card.featured:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .status-live {
-      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--accent-green); background: rgba(92, 184, 138, 0.12);
-      border: 1px solid rgba(92, 184, 138, 0.35); padding: 4px 10px; border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-green);
+      background: rgba(92, 184, 138, 0.12);
+      border: 1px solid rgba(92, 184, 138, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
+
     .ops-tag {
-      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
-      background: var(--bg-input); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
-    .tool-card h3 { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; }
-    .tool-card p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 18px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tool-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .tool-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .tool-cta {
-      display: inline-block; text-align: center; background: rgba(86, 180, 211, 0.14);
-      color: var(--accent-cyan); border: 1px solid rgba(86, 180, 211, 0.45);
-      padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.94rem;
+      display: inline-block;
+      text-align: center;
+      background: rgba(86, 180, 211, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(86, 180, 211, 0.45);
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
-    .tool-cta:hover { background: rgba(86, 180, 211, 0.24); border-color: var(--accent-cyan); }
-    .kofi-cta {
-      display: inline-block; background: rgba(229, 169, 82, 0.18); color: var(--accent-amber);
-      border: 1px solid var(--accent-amber); padding: 10px 16px; border-radius: 8px;
-      text-decoration: none; font-weight: 700; font-size: 0.92rem; white-space: nowrap;
+
+    .tool-cta:hover {
+      background: rgba(86, 180, 211, 0.24);
+      border-color: var(--accent-cyan);
     }
-    .kofi-cta:hover { background: rgba(229, 169, 82, 0.28); }
+
     .companion-banner {
-      background: rgba(229, 169, 82, 0.08); border: 1px solid rgba(229, 169, 82, 0.4);
-      border-radius: var(--radius); padding: 22px 24px; margin-bottom: 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      background: rgba(229, 169, 82, 0.08);
+      border: 1px solid rgba(229, 169, 82, 0.4);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    .companion-copy { max-width: 650px; }
-    .companion-eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-amber); margin-bottom: 4px; }
-    .companion-copy h2 { font-size: 1.2rem; margin-bottom: 6px; }
-    .companion-copy p { color: var(--text-secondary); font-size: 0.94rem; }
-    footer { border-top: 1px solid var(--border); padding-top: 22px; text-align: center; color: var(--text-secondary); font-size: 0.84rem; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    .pill-link {
-      display: inline-flex; align-items: center; padding: 7px 13px; background: var(--bg-input);
-      color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px;
-      text-decoration: none; font-size: 0.86rem; font-weight: 600;
+
+    .companion-copy {
+      max-width: 660px;
     }
-    .pill-link:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-    .disclaimer { max-width: 780px; margin: 0 auto; line-height: 1.5; font-size: 0.8rem; }
+
+    .companion-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      margin-bottom: 4px;
+    }
+
+    .companion-copy h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .companion-copy p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .kofi-cta {
+      display: inline-block;
+      background: rgba(229, 169, 82, 0.18);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .kofi-cta:hover {
+      background: rgba(229, 169, 82, 0.28);
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .info-card h2 {
+      margin-bottom: 12px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-list li {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .info-list li::before {
+      content: "•";
+      color: var(--accent-cyan);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .info-list strong {
+      color: var(--text-primary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .disclaimer {
+      max-width: 780px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 480px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 24px 18px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -153,20 +409,26 @@
     <div id="dsmNavHost"></div>
 
     <header>
-      <div class="eyebrow">Star Trek Fleet Command Hub &bull; Verified Dec 2026</div>
+      <div class="eyebrow">Star Trek Fleet Command Hub</div>
       <h1>Deep Space Mechanics</h1>
       <p class="lead">
-        Calm, ad-free interactive calculators, a 110-ship 1&#9733;&ndash;7&#9733; Web Ship Atlas, and plain-English tactical briefings for Star Trek Fleet Command. Zero pop-ups, no account syncing required.
+        Calm, ad-free interactive calculators, a 1&#9733;&ndash;7&#9733; Web Ship Atlas, a Galaxy Mining Atlas, and plain-English tactical briefings for Star Trek Fleet Command. Built for clarity on mobile and desktop with zero pop-ups and no sign-ups required.
       </p>
-      <div class="ops-bar">
-        <span class="ops-bar-label">Start Here by Your Ops Level:</span>
-        <div class="ops-pills" id="opsBracketPills">
-          <button type="button" class="ops-btn active" onclick="filterByBracket('all', this)">All Ops</button>
-          <button type="button" class="ops-btn" onclick="filterByBracket('1-34', this)">Ops 1&ndash;34</button>
-          <button type="button" class="ops-btn" onclick="filterByBracket('35-49', this)">Ops 35&ndash;49</button>
-          <button type="button" class="ops-btn" onclick="filterByBracket('50-60', this)">Ops 50&ndash;60</button>
-          <button type="button" class="ops-btn" onclick="filterByBracket('61-80', this)">Ops 61&ndash;80</button>
-        </div>
+
+      <div class="ops-filter-label">Start Here by Your Ops Level</div>
+      <div class="ops-pills" id="opsFilterBar">
+        <button type="button" class="ops-pill active" data-ops-band="all">All 8 Tools</button>
+        <button type="button" class="ops-pill" data-ops-band="34">Ops 1&ndash;34</button>
+        <button type="button" class="ops-pill" data-ops-band="49">Ops 35&ndash;49</button>
+        <button type="button" class="ops-pill" data-ops-band="60">Ops 50&ndash;60</button>
+        <button type="button" class="ops-pill" data-ops-band="80">Ops 61&ndash;80</button>
+      </div>
+
+      <div class="hero-links">
+        <a class="pill-link" href="https://discord.gg/upHc2eefc" target="_blank" rel="noopener noreferrer">Join Discord Community</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Weekly Cheat Sheets &amp; Ko-fi</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 Fleet Companion Pack</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
       </div>
     </header>
 
@@ -175,24 +437,86 @@
       <span class="section-meta">8 Tools Live &bull; 100% Free &amp; Mobile-Ready</span>
     </div>
 
-    <section class="tools-grid" id="toolsGrid">
+    <section class="tools-grid">
+      <!-- TOOL 5 (FEATURED FLAGSHIP) -->
       <article class="tool-card featured" data-min-ops="1">
         <div>
           <div class="card-top">
-            <span class="status-live">Updated v2.0 &bull; Live</span>
-            <span class="ops-tag">All Ops &bull; 110 Ships &bull; 16 Tactical Blueprints</span>
+            <span class="status-live">Flagship &bull; Live</span>
+            <span class="ops-tag">All Ops &bull; 1&#9733;&ndash;7&#9733; Fleet Atlas</span>
           </div>
-          <h3>STFC 1&#9733;&ndash;7&#9733; Web Ship Atlas</h3>
+          <h3>STFC 1&#9733;&ndash;7&#9733; Web Ship Atlas (110 Ships)</h3>
           <p>
-            Explore <strong>110 profiled vessels</strong> (including all 10 official Grade 7 <em>The Margins</em> ships, G3&ndash;G6 faction miners, and 2024&ndash;2026 specialty powerhouses) with <strong>16 custom tactical blueprints</strong>, tier warp sliders, refit previews, and 3-ship comparisons.
+            Filter Star Trek Fleet Command vessels by Star Rating (1&#9733;&ndash;7&#9733;), Ship Class, Faction, Polaron eligibility, and Scrap-Eligible at My Ops. Inspect blueprints, bridge &amp; lower-deck crews, tier warp sliders, refits, and 3-ship side-by-side comparisons.
           </p>
         </div>
         <div class="cta-row">
-          <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Launch 110-Ship Atlas &#8594;</a>
-          <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">Offline $5 G4&ndash;G7 Companion Pack (v2.0)</a>
+          <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Launch Ship Atlas &#8594;</a>
+          <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">Offline $5 G4&ndash;G7 Companion Pack</a>
         </div>
       </article>
 
+      <!-- TOOL 8 (NEW) -->
+      <article class="tool-card" data-min-ops="5">
+        <div>
+          <div class="card-top">
+            <span class="status-live">New &bull; Live</span>
+            <span class="ops-tag">All Ops &bull; 1&#9733;&ndash;7&#9733; &amp; Specialty</span>
+          </div>
+          <h3>STFC Galaxy Mining Atlas &amp; Route Planner</h3>
+          <p>
+            Find where every 1&#9733;&ndash;7&#9733; material, Latinum, Isogen, Transogen, and specialty resource is mined&mdash;with best ships, crews, warp reachability, and an OPC reset timer.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-mining-atlas/">Open Mining Atlas &#8594;</a>
+      </article>
+
+      <!-- TOOL 6 -->
+      <article class="tool-card" data-min-ops="1">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">All Ops &bull; 20 Loops</span>
+          </div>
+          <h3>Daily Loop Triage &amp; 20-Minute Routine</h3>
+          <p>
+            Beat daily-grind burnout. Pick your Ops level, time budget (10&ndash;60 min), and goal to get a calm Do Now, Overnight AFK, and Safely Skip checklist.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-daily-triage/">Open Routine Planner &#8594;</a>
+      </article>
+
+      <!-- TOOL 7 -->
+      <article class="tool-card" data-min-ops="25">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">270/270 &bull; Solo Armadas</span>
+          </div>
+          <h3>Solo Armada &amp; Daily Speedrun Planner</h3>
+          <p>
+            Track your daily 270/270 speedrun checklist (including Freebooters &amp; Sadell) and plan Borg, Dominion, and Cardassian solo armada runs with 1-click Discord summaries.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-speedrun-planner/">Open Speedrun Planner &#8594;</a>
+      </article>
+
+      <!-- TOOL 4 -->
+      <article class="tool-card" data-min-ops="15">
+        <div>
+          <div class="card-top">
+            <span class="status-live">Live</span>
+            <span class="ops-tag">All Ops &bull; Episode Day 9</span>
+          </div>
+          <h3>Alliance Tournament &amp; Rally Optimizer</h3>
+          <p>
+            Project alliance scores, AT &amp; Legendary Credits, and bonus board rerolls across task mixes, plus calculate exact hostile kills by Ops level delta.
+          </p>
+        </div>
+        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">Open Optimizer &#8594;</a>
+      </article>
+
+      <!-- TOOL 1 -->
       <article class="tool-card" data-min-ops="50">
         <div>
           <div class="card-top">
@@ -200,11 +524,14 @@
             <span class="ops-tag">Ops 50+</span>
           </div>
           <h3>Polaron &amp; Infusion Calculator</h3>
-          <p>Check ship eligibility, calculate Infusion Damage conversion and Polaron Mitigation %, and plan Round-1 Hyperthermic Decay stacks for Polaron War Strongholds.</p>
+          <p>
+            Check ship eligibility, calculate Infusion Damage conversion and Polaron Mitigation %, and plan Round-1 Hyperthermic Decay stacks for Polaron War Strongholds.
+          </p>
         </div>
         <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Open Calculator &#8594;</a>
       </article>
 
+      <!-- TOOL 2 -->
       <article class="tool-card" data-min-ops="45">
         <div>
           <div class="card-top">
@@ -212,11 +539,14 @@
             <span class="ops-tag">Ops 45+</span>
           </div>
           <h3>Aggregation &amp; Dauntless Planner</h3>
-          <p>Filter Aggregation systems by warp range and Reclaimed Loot grade, calculate Hyperthermic Decay vs. Stabilizer, and plan U.S.S. Dauntless Seek &amp; Destroy runs.</p>
+          <p>
+            Filter Aggregation systems by warp range and Reclaimed Loot grade, calculate Hyperthermic Decay vs. Stabilizer, and plan U.S.S. Dauntless Seek &amp; Destroy runs.
+          </p>
         </div>
         <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Open Planner &#8594;</a>
       </article>
 
+      <!-- TOOL 3 -->
       <article class="tool-card" data-min-ops="35">
         <div>
           <div class="card-top">
@@ -224,79 +554,47 @@
             <span class="ops-tag">Ops 35+</span>
           </div>
           <h3>Concentrated Latinum Mining Planner</h3>
-          <p>Calculate D&rsquo;Vor Feesha OPC reset timers, estimate hourly mining rates, and filter all 25 Concentrated Latinum systems by warp range and faction.</p>
+          <p>
+            Calculate D&rsquo;Vor Feesha OPC reset timers, estimate hourly mining rates, and filter all 25 Concentrated Latinum systems by warp range and faction.
+          </p>
         </div>
         <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Open Planner &#8594;</a>
       </article>
-
-      <article class="tool-card" data-min-ops="1">
-        <div>
-          <div class="card-top">
-            <span class="status-live">Live</span>
-            <span class="ops-tag">All Ops &bull; Dec 18 Overhaul</span>
-          </div>
-          <h3>Alliance Tournament &amp; Rally Optimizer</h3>
-          <p>Project alliance scores, AT &amp; Legendary Credits, and bonus board rerolls across task mixes, plus calculate exact hostile kills by Ops level delta.</p>
-        </div>
-        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">Open Optimizer &#8594;</a>
-      </article>
-      <article class="tool-card" data-min-ops="1">
-        <div>
-          <div class="card-top">
-            <span class="status-live">New &bull; Live</span>
-            <span class="ops-tag">All Ops &bull; 20 Loops</span>
-          </div>
-          <h3>Daily Loop Triage &amp; 20-Minute Routine</h3>
-          <p>Beat daily-grind burnout. Pick your Ops level, time budget (10&ndash;60 min), and goal to get a calm Do Now, Overnight AFK, and Safely Skip checklist.</p>
-        </div>
-        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-daily-triage/">Open Routine Planner &#8594;</a>
-      </article>
-      <article class="tool-card" data-min-ops="25">
-  <div>
-    <div class="card-top">
-      <span class="status-live">New &bull; Live</span>
-      <span class="ops-tag">270/270 &bull; Solo Armadas</span>
-    </div>
-    <h3>Solo Armada &amp; Daily Speedrun Planner</h3>
-    <p>Track your daily 270/270 speedrun checklist and plan Borg, Dominion, and Cardassian solo armada runs with 1-click Discord summaries.</p>
-  </div>
-  <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-speedrun-planner/">Open Speedrun Planner &#8594;</a>
-</article>
-      <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-speedrun-planner/">Open Speedrun Planner &#8594;</a>
-      </article>
-
-      <!-- TOOL 8 -->
-      <article class="tool-card" data-min-ops="1">
-        <div>
-          <div class="card-top">
-            <span class="status-live">New &bull; Live</span>
-            <span class="ops-tag">All Ops &bull; 1&#9733;&ndash;7&#9733; &amp; Specialty</span>
-          </div>
-          <h3>STFC Galaxy Mining Atlas</h3>
-          <p>
-            Find where every 1&#9733;&ndash;7&#9733; material, Latinum, Isogen, Transogen, and specialty resource is mined&mdash;with best ships, crews, warp reachability, and an OPC reset timer.
-          </p>
-        </div>
-        <a class="tool-cta" href="https://deepspacemechanics.github.io/stfc-mining-atlas/">Open Mining Atlas &#8594;</a>
-      </article>
-    </section>
     </section>
 
     <section class="companion-banner">
       <div class="companion-copy">
-        <div class="companion-eyebrow">One-Time Download &bull; Lifetime v2.0 Edition</div>
+        <div class="companion-eyebrow">One-Time Download &bull; Support Free STFC Tools</div>
         <h2>G4&ndash;G7 Master Fleet &amp; Scrapping Companion Pack ($5.00)</h2>
-        <p>Every web tool stays 100% free forever. Want offline fleet tracking for all <strong>71 Grade 4&ndash;7 ships</strong>, a 3&#9733;&rarr;4&#9733; Prime scrapping ROI calculator, and 30-page dark-mode mobile PDF ship cards? Pick up the lifetime pack in the Ko-fi Shop.</p>
+        <p>
+          Every web tool on Deep Space Mechanics stays 100% free forever. Want offline Excel/Google Sheets upgrade &amp; scrapping ROI planners plus printable dark-mode PDF ship reference cards? Pick up the lifetime Companion Pack in the Ko-fi Shop.
+        </p>
       </div>
       <a class="kofi-cta" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">View in Ko-fi Shop &#8594;</a>
     </section>
 
+    <section class="info-card">
+      <h2>Why Deep Space Mechanics?</h2>
+      <ul class="info-list">
+        <li><strong>Plain-English Briefings:</strong> Weekly patch notes and event rules translated into clear, actionable 3-step checklists on Ko-fi, Discord, and YouTube.</li>
+        <li><strong>Sensory-Friendly Design:</strong> Dark-mode, low-glare layouts with zero pop-ups, zero ads, and no account sign-ups required.</li>
+        <li><strong>Community Funded:</strong> All 8 calculators and atlases stay free for all alliances, supported directly by tips, Shop downloads, and Engineering Corps members on Ko-fi.</li>
+      </ul>
+    </section>
+
     <footer>
       <div class="footer-links">
-        <a class="pill-link" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Ko-fi Hub &amp; Support</a>
-        <a class="pill-link" href="https://ko-fi.com/deepspacemechanics/shop" target="_blank" rel="noopener noreferrer">$5 Companion Pack</a>
-        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube (@DeepSpaceMechanics)</a>
-        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-mining-atlas/">Galaxy Mining Atlas</a>
+        <a class="pill-link kofi" href="https://ko-fi.com/deepspacemechanics" target="_blank" rel="noopener noreferrer">Ko-fi Hub &amp; Support</a>
+        <a class="pill-link" href="https://discord.gg/upHc2eefc" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="pill-link" href="https://www.youtube.com/@DeepSpaceMechanics" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-ship-atlas/">Ship Atlas</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-mining-atlas/">Mining Atlas</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-daily-triage/">Daily Triage</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-speedrun-planner/">Speedrun Planner</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-alliance-tournament-optimizer/">AT Optimizer</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-polaron-calculator/">Polaron Calc</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-aggregation-planner/">Aggregation</a>
+        <a class="pill-link" href="https://deepspacemechanics.github.io/stfc-latinum-planner/">Latinum</a>
       </div>
       <p class="disclaimer">
         Deep Space Mechanics is an independent, unofficial fan project and is not affiliated with, endorsed, sponsored, or specifically approved by Scopely, Inc., CBS Studios Inc., or Paramount Pictures Corporation. Star Trek&trade; Fleet Command is &copy; 2026 Scopely. TM &amp; &copy; CBS Studios Inc. &copy; 2026 Paramount Pictures Corp. STAR TREK and related marks and logos are trademarks of CBS Studios Inc. All Rights Reserved.
@@ -305,32 +603,28 @@
   </div>
 
   <script src="https://deepspacemechanics.github.io/assets/dsm-shared.js"></script>
+  <script>DSM.renderNav("dsmNavHost", "hub");</script>
   <script>
-    DSM.renderNav("dsmNavHost", "hub");
-
-    function filterByBracket(bracket, btn) {
-      var buttons = document.querySelectorAll("#opsBracketPills .ops-btn");
-      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
-      btn.classList.add("active");
-
-      var maxOps = 80;
-      if (bracket === "1-34") maxOps = 34;
-      else if (bracket === "35-49") maxOps = 49;
-      else if (bracket === "50-60") maxOps = 60;
-      else if (bracket === "61-80") maxOps = 80;
-
-      if (bracket !== "all") DSM.setOps(maxOps);
-
-      var cards = document.querySelectorAll("#toolsGrid .tool-card");
-      for (var j = 0; j < cards.length; j++) {
-        var minOps = parseInt(cards[j].getAttribute("data-min-ops"), 10) || 1;
-        if (bracket === "all" || minOps <= maxOps) {
-          cards[j].classList.remove("dimmed");
-        } else {
-          cards[j].classList.add("dimmed");
-        }
-      }
-    }
+    document.querySelectorAll("#opsFilterBar .ops-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#opsFilterBar .ops-pill").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        var band = btn.getAttribute("data-ops-band");
+        document.querySelectorAll(".tools-grid .tool-card").forEach(function (card) {
+          if (band === "all") {
+            card.classList.remove("dimmed");
+            return;
+          }
+          var minOps = Number(card.getAttribute("data-min-ops")) || 1;
+          var maxBand = Number(band);
+          if (minOps <= maxBand) {
+            card.classList.remove("dimmed");
+          } else {
+            card.classList.add("dimmed");
+          }
+        });
+      });
+    });
   </script>
   <script data-goatcounter="https://deepspacemechanics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
