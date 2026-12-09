@@ -275,3 +275,52 @@
     initPostResultKofi();
   }
 })();
+
+/* === DSM Discord Top-Bar Link (All 7 Tools + Hub) === */
+(function () {
+  var DISCORD_URL = "https://discord.gg/upHc2eefc";
+
+  function addDiscordNav() {
+    var kofiBtn = document.querySelector('#dsmNavHost a[href*="ko-fi.com"]');
+    if (!kofiBtn || document.getElementById("dsm-nav-discord")) return;
+
+    var link = document.createElement("a");
+    link.id = "dsm-nav-discord";
+    link.href = DISCORD_URL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Discord";
+    link.style.cssText =
+      "display:inline-flex;align-items:center;padding:6px 11px;border-radius:8px;" +
+      "font-size:0.82rem;font-weight:600;text-decoration:none;color:#56B4D3;" +
+      "background:rgba(86,180,211,0.12);border:1px solid rgba(86,180,211,0.4);";
+
+    link.addEventListener("click", function () {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "outbound-discord",
+          title: "Discord Nav Click",
+          event: true
+        });
+      }
+    });
+
+    kofiBtn.parentNode.insertBefore(link, kofiBtn);
+  }
+
+  if (window.DSM && typeof window.DSM.renderNav === "function" && !window.DSM._discordWrapped) {
+    var origRenderNav = window.DSM.renderNav;
+    window.DSM.renderNav = function () {
+      var res = origRenderNav.apply(this, arguments);
+      addDiscordNav();
+      return res;
+    };
+    window.DSM._discordWrapped = true;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addDiscordNav);
+  } else {
+    addDiscordNav();
+  }
+})();
