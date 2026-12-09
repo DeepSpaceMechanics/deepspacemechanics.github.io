@@ -10,6 +10,7 @@
     { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" },
     { key: "daily", name: "Daily Loop Triage (20-Min Routine)", url: HUB + "stfc-daily-triage/" },
     { key: "speedrun", name: "Solo Armada & Daily Speedrun", url: HUB + "stfc-speedrun-planner/" }
+    { key: "mining", name: "Galaxy Mining Atlas", url: HUB + "stfc-mining-atlas/" }
   ];
 
   function getOps() {
