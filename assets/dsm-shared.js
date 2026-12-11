@@ -4,7 +4,7 @@
   var TOOLS = [
     { key: "hub", name: "Hub Home (All 6 Tools)", url: HUB },
     { key: "atlas", name: "1★–7★ Web Ship Atlas (110 Ships)", url: HUB + "stfc-ship-atlas/" },
-    { key: "polaron", name: "Polaron & Infusion Calculator", url: HUB + "stfc-polaron-calculator/" },
+    { key: "polaron", name: "Polaron & Squadron Calc", url: HUB + "stfc-polaron-calculator/" },
     { key: "aggregation", name: "Aggregation & Dauntless Planner", url: HUB + "stfc-aggregation-planner/" },
     { key: "latinum", name: "Concentrated Latinum Planner", url: HUB + "stfc-latinum-planner/" },
     { key: "at", name: "Alliance Tournament Optimizer", url: HUB + "stfc-alliance-tournament-optimizer/" },
